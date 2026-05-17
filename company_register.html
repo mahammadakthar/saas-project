@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration - SmartHire AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="CSS/style1.css">
+    
+    <style>
+        body {
+            background-color: #F8FAFC !important;
+            padding-top: 80px !important;
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+            padding: 10px 0 !important;
+        }
+        
+        .nav-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none !important;
+        }
+        
+        .nav-logo-icon {
+            background: #4F46E5;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .nav-logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #0F172A !important;
+        }
+        
+        .nav-logo-badge {
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        .navbar-nav-custom {
+            margin-top: 6px !important;
+        }
+
+        .navbar-nav-custom li a {
+            color: #475569 !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
+            transition: all 0.2s !important;
+        }
+
+        .navbar-nav-custom li a:hover {
+            color: #0F172A !important;
+            background: #F1F5F9 !important;
+        }
+
+        .register-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+            padding: 40px !important;
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #F1F5F9;
+            padding-bottom: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 24px;
+            color: #0F172A;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            color: #64748B;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0D9488;
+            margin: 24px 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 24px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group-custom {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-register-submit {
+            background: #0D9488 !important;
+            color: white !important;
+            padding: 14px 28px !important;
+            border-radius: 10px !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            margin-top: 30px;
+            width: 100% !important;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.2) !important;
+        }
+
+        .btn-register-submit:hover {
+            background: #0b7a70 !important;
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3) !important;
+        }
+
+        .login-back-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #64748B;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header navigation -->
+    <nav class="navbar navbar-fixed-top navbar-custom">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="nav-logo-container" href="index.html">
+                    <div class="nav-logo-icon" style="background: #0D9488 !important;">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="nav-logo-text">SmartHire<span class="nav-logo-badge" style="background:#E0F2F1 !important; color:#0D9488 !important;">AI</span></span>
+                </a>
+            </div>
+            <ul class="nav navbar-nav navbar-right navbar-nav-custom">
+                <li><a href="index.html">Login</a></li>
+                <li><a href="register.html">Student Register</a></li>
+                <li class="active"><a href="company_register.html">Company Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Form Container -->
+    <div class="register-container">
+        <div class="form-card">
+            
+            <div class="form-header">
+                <h2>Company Registration</h2>
+                <p>Register your organization profile to post job vacancies and view candidate screening results.</p>
+            </div>
+            
+            <form action="company.php" method="POST">
+                
+                <div class="section-subtitle">
+                    <i class="fa-regular fa-building"></i> Company Profile Details
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group-custom">
+                        <label for="name">Company Name</label>
+                        <input type="text" placeholder="Enter in CAPITAL letters" name="name" id="name" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="email">HR Email Address (Username)</label>
+                        <input type="email" placeholder="hr@yourcompany.com" name="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="pwd">Account Password</label>
+                        <input type="password" placeholder="Min. 6 characters" name="pwd" id="pwd" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="phone">HR Contact Number</label>
+                        <input type="number" placeholder="Enter 10-digit number" name="phone" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="location">Headquarters / Location</label>
+                        <input type="text" placeholder="Ex. Bangalore" name="location" id="location" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="ceo">Chief Executive Officer (CEO)</label>
+                        <input type="text" placeholder="CEO Name" name="ceo" id="ceo" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="cto">Chief Technical Officer (CTO)</label>
+                        <input type="text" placeholder="CTO Name" name="cto" id="cto" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="hr">Lead HR Manager</label>
+                        <input type="text" placeholder="HR Manager Name" name="hr" id="hr" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="worth">Net Worth (in Crores)</label>
+                        <input type="number" placeholder="Ex. 150" name="worth" id="worth" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="founder">Founder Name</label>
+                        <input type="text" placeholder="Founder Name" name="founder" id="founder" required>
+                    </div>
+                    
+                    <div class="form-group-custom">
+                        <label for="found">Year Founded</label>
+                        <input type="text" placeholder="Ex. 2018" name="found" id="found" required>
+                    </div>
+                </div>
+                
+                <hr style="border-color: #F1F5F9; margin-top: 30px;">
+                
+                <p style="font-size: 13px; color: #64748B; text-align: center;">
+                    By creating an account you agree to our <a href="#" style="color:#0D9488 !important;">Terms & Privacy Policy</a>.
+                </p>
+                
+                <button type="submit" class="btn btn-register-submit">
+                    <i class="fa-solid fa-building-circle-check"></i> Register Organization
+                </button>
+                
+                <div class="login-back-link">
+                    Already have an account? <a href="index.html" style="color:#0D9488 !important; font-weight: 600;">Sign in here</a>
+                </div>
+                
+            </form>
+            
+        </div>
+    </div>
+
+    <!-- Bottom Footer Layout -->
+    <footer>
+        <nav class="navbar navbar-default" id="bottom-nav">
+            <div class="container-fluid">
+                <div id="col1">
+                    <ul id="blist1">
+                        <li><a href='#'>About Us</a></li>
+                        <li><a href='#'>FAQs</a></li>
+                        <li><a href='#'>Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div id="col2">
+                    <ul id="blist1">
+                        <li><a href='#'>Privacy Policy</a></li>
+                        <li><a href='#'>Legal</a></li>
+                        <li><a href='#'>Work With Us</a></li>
+                    </ul>
+                </div>
+                
+                <div id="col3">
+                    <ul id="blist3">
+                        <li><i class="fa-brands fa-facebook fa-2x"></i></li>
+                        <li><i class="fa-brands fa-twitter fa-2x"></i></li>
+                        <li><i class="fa-brands fa-instagram fa-2x"></i></li>
+                        <li><i class="fa-brands fa-linkedin fa-2x"></i></li>
+                    </ul>
+                    <ul>
+                        <li id="blist4">site design / logo (c) SmartHire Inc.<br> licensed under SmartHire Inc.</li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </footer>
+
+</body>
+</html>

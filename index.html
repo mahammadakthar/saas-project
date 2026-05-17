@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire AI - Campus Hiring Reimagined</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="CSS/style1.css">
+    
+    <style>
+        body {
+            background-color: #F8FAFC !important;
+            padding-top: 60px !important;
+            overflow-x: hidden;
+        }
+
+        /* Top navigation customizations */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+            padding: 10px 0 !important;
+        }
+        
+        .nav-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none !important;
+        }
+        
+        .nav-logo-icon {
+            background: #4F46E5;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .nav-logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #0F172A !important;
+        }
+        
+        .nav-logo-badge {
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        .navbar-nav-custom {
+            margin-top: 6px !important;
+        }
+        
+        .navbar-nav-custom li a {
+            color: #475569 !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
+            transition: all 0.2s !important;
+        }
+        
+        .navbar-nav-custom li a:hover {
+            color: #0F172A !important;
+            background: #F1F5F9 !important;
+        }
+        
+        .navbar-nav-custom li.active a {
+            color: #0F172A !important;
+            background: #F1F5F9 !important;
+        }
+        
+        .navbar-nav-custom li.register-btn-item a {
+            background: #4F46E5 !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2) !important;
+        }
+        
+        .navbar-nav-custom li.register-btn-item a:hover {
+            background: #3b32c2 !important;
+            transform: translateY(-1px);
+        }
+
+        /* Hero & Grid Layout */
+        .landing-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 30px;
+        }
+        
+        .hero-section {
+            padding-right: 40px;
+            margin-top: 30px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #EEF2FF;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 12px;
+            color: #4F46E5;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.02em;
+            text-transform: capitalize;
+        }
+        
+        .hero-title {
+            font-size: 54px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #0F172A;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title span {
+            background: linear-gradient(135deg, #4F46E5, #0D9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-desc {
+            font-size: 16px;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            max-width: 520px;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+        
+        .btn-student {
+            background: #4F46E5 !important;
+            color: white !important;
+            font-size: 15px !important;
+            padding: 14px 28px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25) !important;
+        }
+        
+        .btn-company {
+            background: #F1F5F9 !important;
+            color: #475569 !important;
+            border: 1px solid #E2E8F0 !important;
+            font-size: 15px !important;
+            padding: 14px 28px !important;
+            border-radius: 12px !important;
+            box-shadow: none !important;
+        }
+        
+        .btn-company:hover {
+            background: #E2E8F0 !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+
+        /* Stats items */
+        .stats-container {
+            display: flex;
+            gap: 40px;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 40px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #94A3B8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Premium Login Box card */
+        .login-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.03), 0 10px 10px -5px rgba(0, 0, 0, 0.01) !important;
+            padding: 40px !important;
+            position: relative;
+        }
+        
+        .login-card-logo {
+            background: #4F46E5;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        
+        .login-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 6px 0;
+            color: #0F172A;
+        }
+        
+        .login-card-subtitle {
+            font-size: 14px;
+            color: #64748B;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-form-group label {
+            font-size: 12px !important;
+            color: #334155 !important;
+            font-weight: 600 !important;
+            margin-bottom: 8px !important;
+        }
+
+        .login-select-wrapper {
+            position: relative;
+        }
+
+        .login-select-icon {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            color: #64748B;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .login-select {
+            padding-left: 36px !important;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%2364748b' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 12px center !important;
+            background-size: 18px !important;
+        }
+        
+        .btn-signin {
+            width: 100% !important;
+            background: #4F46E5 !important;
+            color: white !important;
+            padding: 14px !important;
+            border-radius: 12px !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.2) !important;
+            margin-top: 10px;
+        }
+        
+        .btn-signin:hover {
+            background: #3b32c2 !important;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3) !important;
+        }
+        
+        .forgot-link {
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            color: #64748B !important;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .forgot-link:hover {
+            color: #4F46E5 !important;
+            text-decoration: none !important;
+        }
+        
+        .register-helper-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #64748B;
+        }
+        
+        .register-helper-links a {
+            color: #4F46E5 !important;
+            font-weight: 600;
+        }
+
+        /* Demo Admin Box */
+        .demo-admin-box {
+            background: #EEF2FF;
+            border: 1px dashed #C7D2FE;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #4F46E5;
+        }
+        
+        .demo-admin-box strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+            color: #312E81;
+        }
+
+        .demo-admin-box code {
+            background: rgba(255, 255, 255, 0.6);
+            color: #312E81;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+    
+    <script>
+        function showForgotPasswordAlert() {
+            alert("Please contact your administrator if you have forgotten your account password!");
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header navigation -->
+    <nav class="navbar navbar-fixed-top navbar-custom">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="nav-logo-container" href="#">
+                    <div class="nav-logo-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="nav-logo-text">SmartHire<span class="nav-logo-badge">AI</span></span>
+                </a>
+            </div>
+            <ul class="nav navbar-nav navbar-right navbar-nav-custom">
+                <li class="active"><a href="index.html">Login</a></li>
+                <li><a href="register.html">Student Register</a></li>
+                <li class="register-btn-item"><a href="company_register.html" style="color:white !important;">Company Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container Grid -->
+    <div class="landing-container">
+        <div class="row">
+            
+            <!-- Left Grid Hero Section -->
+            <div class="col-md-7">
+                <div class="hero-section">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="margin-right: 6px;"></i>
+                        AI-Powered Campus Hiring
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Campus Hiring,<br>
+                        <span>Reimagined with AI.</span>
+                    </h1>
+                    
+                    <p class="hero-desc">
+                        SmartHire AI connects students with top companies through intelligent matching, automated pipelines, and real-time analytics — all in one platform.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="register.html" class="btn btn-student">
+                            <i class="fa-solid fa-graduation-cap"></i> Get Started as Student
+                        </a>
+                        <a href="company_register.html" class="btn btn-company">
+                            <i class="fa-regular fa-building"></i> Register Company
+                        </a>
+                    </div>
+                    
+                    <!-- Stats Section -->
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1+</span>
+                            <span class="stat-label">Companies</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">Active Drives</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Students Placed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Grid Login Card Section -->
+            <div class="col-md-5">
+                <div class="login-card">
+                    <div class="login-card-logo">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    
+                    <h3>Welcome back</h3>
+                    <div class="login-card-subtitle">Sign in to your SmartHire account</div>
+                    
+                    <form action="login.php" method="POST">
+                        
+                        <div class="login-form-group">
+                            <label for="usrnm">Email Address</label>
+                            <input type="email" placeholder="you@example.com" name="uname" id="usrnm" required>
+                        </div>
+                        
+                        <div class="login-form-group">
+                            <label for="pswrd">Password</label>
+                            <input type="password" placeholder="••••••••" name="pwd" id="pswrd" required>
+                        </div>
+                        
+                        <div class="login-form-group">
+                            <label for="type">Login As</label>
+                            <div class="login-select-wrapper">
+                                <span class="login-select-icon"><i class="fa-solid fa-user-tie"></i></span>
+                                <select name="type" id="type" class="login-select" required>
+                                    <option value="Student">Student</option>
+                                    <option value="Company">Company</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-signin">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                        </button>
+                        
+                        <span class="forgot-link" onclick="showForgotPasswordAlert()">
+                            Forgot password?
+                        </span>
+                        
+                        <div class="register-helper-links">
+                            <span>New student? <a href="register.html">Register →</a></span>
+                            <span style="color:#CBD5E1">|</span>
+                            <span>New company? <a href="company_register.html">Register →</a></span>
+                        </div>
+                        
+                        <!-- Demo credentials display -->
+                        <div class="demo-admin-box">
+                            <strong>🎯 Demo Login Credentials</strong>
+                            <table style="width:100%; margin-top:6px; font-size:12px; border-collapse:collapse;">
+                                <tr>
+                                    <td style="padding:3px 0;"><span style="background:#4F46E5;color:white;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;">STUDENT</span></td>
+                                    <td style="padding:3px 6px;"><code>student@demo.com</code></td>
+                                    <td style="padding:3px 0;"><code>demo1234</code></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:3px 0;"><span style="background:#0D9488;color:white;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;">COMPANY</span></td>
+                                    <td style="padding:3px 6px;"><code>company@demo.com</code></td>
+                                    <td style="padding:3px 0;"><code>demo1234</code></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:3px 0;"><span style="background:#DC2626;color:white;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;">ADMIN</span></td>
+                                    <td style="padding:3px 6px;"><code>admin@smarthire.ai</code></td>
+                                    <td style="padding:3px 0;"><code>admin123</code></td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bottom Footer Layout -->
+    <footer>
+        <nav class="navbar navbar-default" id="bottom-nav">
+            <div class="container-fluid">
+                <div id="col1">
+                    <ul id="blist1">
+                        <li><a href='#'>About Us</a></li>
+                        <li><a href='#'>FAQs</a></li>
+                        <li><a href='#'>Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div id="col2">
+                    <ul id="blist1">
+                        <li><a href='#'>Privacy Policy</a></li>
+                        <li><a href='#'>Legal</a></li>
+                        <li><a href='#'>Work With Us</a></li>
+                    </ul>
+                </div>
+                
+                <div id="col3">
+                    <ul id="blist3">
+                        <li><i class="fa-brands fa-facebook fa-2x"></i></li>
+                        <li><i class="fa-brands fa-twitter fa-2x"></i></li>
+                        <li><i class="fa-brands fa-instagram fa-2x"></i></li>
+                        <li><i class="fa-brands fa-linkedin fa-2x"></i></li>
+                    </ul>
+                    <ul>
+                        <li id="blist4">site design / logo (c) SmartHire Inc.<br> licensed under SmartHire Inc.</li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </footer>
+
+</body>
+</html>

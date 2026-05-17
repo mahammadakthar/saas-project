@@ -1,0 +1,30 @@
+# SmartHire AI — .gitignore
+
+# ─── Secrets & Credentials ────────────────────────────────────
+# NEVER commit the real config file with API keys / DB passwords
+# Use config.example.php as the template instead
+config.php
+
+# ─── Cache directory (AI-generated question cache) ────────────
+cache/
+*.cache.json
+
+# ─── PHP error logs ───────────────────────────────────────────
+*.log
+error_log
+
+# ─── OS & Editor junk ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Uploaded resumes / user files ────────────────────────────
+uploads/
+resumes/
+
+# ─── Node (if ever added) ─────────────────────────────────────
+node_modules/
