@@ -190,6 +190,76 @@ if (!isset($_SESSION['email'])) {
             background: #F0FDF4;
             color: #166534;
         }
+
+        /* ── Job Cards ── */
+        .jobs-section { margin-bottom: 32px; }
+        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+        .job-card {
+            background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;
+            padding: 20px; transition: all 0.2s; cursor: pointer; position: relative;
+        }
+        .job-card:hover { border-color: #4F46E5; box-shadow: 0 4px 20px rgba(79,70,229,0.1); transform: translateY(-2px); }
+        .job-card-company { font-size: 11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+        .job-card-title { font-size:17px; font-weight:700; color:#0F172A; margin-bottom:8px; }
+        .job-card-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+        .job-tag { background:#F1F5F9; color:#475569; font-size:11px; padding:3px 8px; border-radius:20px; font-weight:500; }
+        .job-tag.salary { background:#F0FDF4; color:#166534; }
+        .job-card-footer { display:flex; align-items:center; justify-content:space-between; }
+        .eligibility-pill { font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600; }
+        .eligibility-pill.ok  { background:#F0FDF4; color:#166534; border:1px solid #BBF7D0; }
+        .eligibility-pill.no  { background:#FFF5F5; color:#DC2626; border:1px solid #FED7D7; }
+        .apply-btn-card {
+            background: linear-gradient(135deg,#4F46E5,#0D9488); color:#fff;
+            border:none; border-radius:8px; padding:7px 18px; font-size:13px;
+            font-weight:600; cursor:pointer; transition:opacity .2s;
+        }
+        .apply-btn-card:hover { opacity:.9; }
+        .apply-btn-card:disabled { background:#CBD5E1; cursor:not-allowed; }
+
+        /* ── Apply Modal ── */
+        .modal-overlay {
+            display:none; position:fixed; inset:0; background:rgba(15,23,42,0.5);
+            z-index:2000; align-items:center; justify-content:center;
+        }
+        .modal-overlay.open { display:flex; }
+        .modal-box {
+            background:#fff; border-radius:16px; width:100%; max-width:500px;
+            margin:16px; box-shadow:0 20px 60px rgba(0,0,0,0.2);
+            animation: slideUp .25s ease;
+        }
+        @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+        .modal-header {
+            padding:20px 24px 0; display:flex; justify-content:space-between; align-items:flex-start;
+        }
+        .modal-header h2 { font-size:18px; font-weight:700; color:#0F172A; margin:0; }
+        .modal-close { background:none; border:none; font-size:22px; color:#94A3B8; cursor:pointer; line-height:1; }
+        .modal-close:hover { color:#0F172A; }
+        .modal-body { padding:20px 24px; }
+        .modal-job-summary {
+            background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;
+            padding:12px 16px; margin-bottom:20px; font-size:13px; color:#475569;
+        }
+        .modal-job-summary strong { color:#0F172A; display:block; font-size:15px; margin-bottom:4px; }
+        .modal-label { font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:6px; }
+        .resume-dropzone {
+            border:2px dashed #CBD5E1; border-radius:10px; padding:28px 16px;
+            text-align:center; cursor:pointer; transition:all .2s; background:#FAFAFA;
+        }
+        .resume-dropzone:hover, .resume-dropzone.drag { border-color:#4F46E5; background:#F0F0FF; }
+        .resume-dropzone .dz-icon { font-size:28px; margin-bottom:6px; display:block; }
+        .resume-dropzone .dz-label { font-size:13px; font-weight:600; color:#475569; }
+        .resume-dropzone .dz-sub { font-size:11px; color:#94A3B8; margin-top:2px; }
+        .file-chosen { margin-top:8px; font-size:12px; color:#4F46E5; font-weight:600; }
+        .modal-footer-btns {
+            padding:16px 24px; border-top:1px solid #F1F5F9;
+            display:flex; gap:10px; justify-content:flex-end;
+        }
+        .btn-cancel { background:#F1F5F9; color:#475569; border:none; border-radius:8px; padding:9px 20px; font-size:13px; font-weight:600; cursor:pointer; }
+        .btn-submit { background:linear-gradient(135deg,#4F46E5,#0D9488); color:#fff; border:none; border-radius:8px; padding:9px 24px; font-size:13px; font-weight:600; cursor:pointer; min-width:120px; }
+        .btn-submit:disabled { background:#CBD5E1; cursor:not-allowed; }
+        .modal-result { margin-top:14px; padding:10px 14px; border-radius:8px; font-size:13px; display:none; }
+        .modal-result.success { background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; }
+        .modal-result.error   { background:#FFF5F5; border:1px solid #FED7D7; color:#DC2626; }
     </style>
     
     <script>
@@ -256,35 +326,81 @@ if (!isset($_SESSION['email'])) {
             }
         }
         
-        function apply_fun(job_id, s_mail, c_name, element) {
-            if (job_id == "") {
+        // ── Open apply modal ──────────────────────────────────────────
+        function openApplyModal(job_id, job_title, c_name, salary, location) {
+            document.getElementById('modal-job-id').value   = job_id;
+            document.getElementById('modal-c-name').value   = c_name;
+            document.getElementById('modal-job-title').textContent = job_title + ' @ ' + c_name;
+            document.getElementById('modal-job-meta').textContent  = '💰 Rs.' + salary + 'L/yr  📍 ' + location;
+            document.getElementById('modal-file-name').textContent = '';
+            document.getElementById('modal-resume-input').value    = '';
+            document.getElementById('modal-result').style.display  = 'none';
+            document.getElementById('modal-result').className      = 'modal-result';
+            document.getElementById('btn-submit-apply').disabled   = false;
+            document.getElementById('btn-submit-apply').textContent = '📤 Submit Application';
+            document.getElementById('apply-modal').classList.add('open');
+        }
+        function closeApplyModal() {
+            document.getElementById('apply-modal').classList.remove('open');
+        }
+        document.addEventListener('keydown', e => { if(e.key==='Escape') closeApplyModal(); });
+
+        function handleModalFile(e) {
+            const f = e.target.files[0];
+            document.getElementById('modal-file-name').textContent = f ? '📎 ' + f.name : '';
+        }
+
+        async function submitApplication() {
+            const job_id  = document.getElementById('modal-job-id').value;
+            const c_name  = document.getElementById('modal-c-name').value;
+            const fileInp = document.getElementById('modal-resume-input');
+            const resultEl = document.getElementById('modal-result');
+            const btn     = document.getElementById('btn-submit-apply');
+
+            if (!fileInp.files[0]) {
+                resultEl.className = 'modal-result error';
+                resultEl.textContent = '⚠️ Please upload your resume before applying.';
+                resultEl.style.display = 'block';
                 return;
-            } else { 
-                if (window.XMLHttpRequest) {
-                    xmlhttp1 = new XMLHttpRequest();
-                } else {
-                    xmlhttp1 = new ActiveXObject("Microsoft.XMLHTTP");
-                }
-                xmlhttp1.onreadystatechange = function() {
-                    if (xmlhttp1.readyState == 4 && xmlhttp1.status == 200) {
-                        const statusBox = document.getElementById("nouse");
-                        statusBox.innerHTML = xmlhttp1.responseText;
-                        statusBox.style.display = "block";
-                        
-                        // Reload vacancies of the current active selection to update status
-                        const activeRow = document.querySelector('.clist-row.active-selection');
-                        if (activeRow) {
-                            const cells = activeRow.getElementsByTagName('td');
-                            if (cells.length >= 2) {
-                                const cName = cells[0].innerText;
-                                trclick(cells[1].innerText, cName, activeRow);
-                            }
-                        }
-                    }
-                };
-                xmlhttp1.open("GET", "apply.php?job_id=" + job_id + "&s_mail=" + s_mail + "&c_name=" + c_name, true);
-                xmlhttp1.send();
             }
+
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+            resultEl.style.display = 'none';
+
+            const fd = new FormData();
+            fd.append('job_id', job_id);
+            fd.append('c_name', c_name);
+            fd.append('resume', fileInp.files[0]);
+
+            try {
+                const res  = await fetch('apply_with_resume.php', { method: 'POST', body: fd });
+                const data = await res.json();
+
+                resultEl.style.display = 'block';
+                if (data.success) {
+                    resultEl.className = 'modal-result success';
+                    resultEl.textContent = '✅ ' + data.message;
+                    btn.textContent = '✅ Applied!';
+                    // Refresh job cards after 1.5s
+                    setTimeout(() => { closeApplyModal(); location.reload(); }, 1800);
+                } else {
+                    resultEl.className = 'modal-result error';
+                    resultEl.textContent = '❌ ' + data.error;
+                    btn.disabled = false;
+                    btn.textContent = '📤 Submit Application';
+                }
+            } catch(err) {
+                resultEl.className = 'modal-result error';
+                resultEl.textContent = '❌ Network error. Please try again.';
+                btn.disabled = false;
+                btn.textContent = '📤 Submit Application';
+            }
+        }
+
+        // Legacy apply_fun kept for getvacancies.php compatibility
+        function apply_fun(job_id, s_mail, c_name, element) {
+            openApplyModal(job_id, 'Job #'+job_id, c_name, '', '');
         }
         
         // Reusable PDF.js worker setup
@@ -386,13 +502,90 @@ if (!isset($_SESSION['email'])) {
 
     <!-- Main Workspace Container -->
     <div id="dash">
-        
+
         <div class="dashboard-header">
             <div>
                 <h1>Student Dashboard</h1>
                 <p>Welcome to your hiring and intelligence screening portal</p>
             </div>
         </div>
+
+        <!-- ═══ BROWSE JOBS SECTION ═══ -->
+        <div class="jobs-section">
+            <h3 style="font-size:20px; margin:0 0 4px 0; color:#0F172A; font-weight:700;">
+                <i class="fa-solid fa-briefcase" style="color:#4F46E5; margin-right:8px;"></i>Open Job Vacancies
+            </h3>
+            <p style="font-size:13px; color:#64748B; margin:0 0 4px 0;">Select a position, upload your resume and apply in one click.</p>
+            <div class="jobs-grid">
+            <?php
+            require_once 'config.php';
+            $conn2 = getDBConnection();
+            $s_email = $_SESSION['email'];
+
+            // Fetch student profile for eligibility check
+            $sr = $conn2->query("SELECT * FROM students WHERE email='" . $conn2->real_escape_string($s_email) . "'");
+            $sp = $sr->fetch_assoc();
+
+            // Fetch existing applications by this student
+            $applied_ids = [];
+            $ar = $conn2->query("SELECT job_id FROM applications WHERE s_mail='" . $conn2->real_escape_string($s_email) . "'");
+            while($arow = $ar->fetch_assoc()) $applied_ids[] = $arow['job_id'];
+
+            // Fetch all vacancies
+            $vr = $conn2->query("SELECT * FROM vacancy ORDER BY job_id DESC");
+            while ($vrow = $vr->fetch_assoc()):
+                $eligible = (
+                    $sp['degree'] == $vrow['degree_e'] &&
+                    $sp['cpi']    >= $vrow['cpi_e'] &&
+                    $sp['year']   >= $vrow['year_e'] &&
+                    $sp['12p']    >= $vrow['12p_e'] &&
+                    $sp['10p']    >= $vrow['10p_e']
+                );
+                $already = in_array($vrow['job_id'], $applied_ids);
+                $deadline = $vrow['deadline'] ? date('d M Y', strtotime($vrow['deadline'])) : 'Open';
+                $deadlineOver = $vrow['deadline'] && strtotime($vrow['deadline']) < time();
+            ?>
+            <div class="job-card">
+                <div class="job-card-company">
+                    <i class="fa-regular fa-building" style="margin-right:4px;"></i>
+                    <?php echo htmlspecialchars($vrow['company_name']); ?>
+                </div>
+                <div class="job-card-title"><?php echo htmlspecialchars($vrow['job_title']); ?></div>
+                <div class="job-card-meta">
+                    <span class="job-tag salary">💰 Rs.<?php echo number_format($vrow['salary'],2); ?>L</span>
+                    <span class="job-tag">📍 <?php echo htmlspecialchars($vrow['location']); ?></span>
+                    <span class="job-tag">🎓 <?php echo htmlspecialchars($vrow['degree_e']); ?></span>
+                    <span class="job-tag">📊 Min CPI: <?php echo $vrow['cpi_e']; ?></span>
+                    <span class="job-tag" style="<?php echo $deadlineOver ? 'color:#DC2626;' : ''; ?>">📅 <?php echo $deadline; ?></span>
+                </div>
+                <div class="job-card-footer">
+                    <?php if ($eligible): ?>
+                        <span class="eligibility-pill ok">✅ Eligible</span>
+                    <?php else: ?>
+                        <span class="eligibility-pill no">❌ Not Eligible</span>
+                    <?php endif; ?>
+
+                    <?php if ($already): ?>
+                        <button class="apply-btn-card" disabled>✅ Applied</button>
+                    <?php elseif ($deadlineOver): ?>
+                        <button class="apply-btn-card" disabled>⏰ Closed</button>
+                    <?php elseif ($eligible): ?>
+                        <button class="apply-btn-card" onclick="openApplyModal(
+                            '<?php echo $vrow['job_id']; ?>',
+                            '<?php echo addslashes($vrow['job_title']); ?>',
+                            '<?php echo addslashes($vrow['company_name']); ?>',
+                            '<?php echo $vrow['salary']; ?>',
+                            '<?php echo addslashes($vrow['location']); ?>'
+                        )">Apply Now →</button>
+                    <?php else: ?>
+                        <button class="apply-btn-card" disabled title="You do not meet the eligibility criteria">Apply Now</button>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <?php endwhile; ?>
+            </div>
+        </div>
+        <!-- ═══ END BROWSE JOBS ═══ -->
 
         <div class="row">
             
@@ -553,6 +746,49 @@ if (!isset($_SESSION['email'])) {
         </div>
         
     </div>
+
+    <!-- ═══ APPLY MODAL ═══ -->
+    <div id="apply-modal" class="modal-overlay" onclick="if(event.target===this)closeApplyModal()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h2>📄 Apply for Position</h2>
+                    <p style="font-size:12px;color:#64748B;margin:4px 0 0;">Upload your resume to complete the application</p>
+                </div>
+                <button class="modal-close" onclick="closeApplyModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-job-summary">
+                    <strong id="modal-job-title">Job Title</strong>
+                    <span id="modal-job-meta" style="font-size:12px;"></span>
+                </div>
+
+                <label class="modal-label">Upload Resume <span style="color:#DC2626;">*</span></label>
+                <div class="resume-dropzone" id="modal-dropzone"
+                     onclick="document.getElementById('modal-resume-input').click()"
+                     ondragover="event.preventDefault();this.classList.add('drag')"
+                     ondragleave="this.classList.remove('drag')"
+                     ondrop="event.preventDefault();this.classList.remove('drag');document.getElementById('modal-resume-input').files=event.dataTransfer.files;handleModalFile({target:document.getElementById('modal-resume-input')})">
+                    <span class="dz-icon">☁️</span>
+                    <div class="dz-label">Click or drag your resume here</div>
+                    <div class="dz-sub">PDF, DOC, DOCX or TXT — Max 5MB</div>
+                </div>
+                <input type="file" id="modal-resume-input" accept=".pdf,.doc,.docx,.txt"
+                       style="display:none" onchange="handleModalFile(event)">
+                <div id="modal-file-name" class="file-chosen"></div>
+
+                <div id="modal-result" class="modal-result"></div>
+
+                <input type="hidden" id="modal-job-id">
+                <input type="hidden" id="modal-c-name">
+            </div>
+            <div class="modal-footer-btns">
+                <button class="btn-cancel" onclick="closeApplyModal()">Cancel</button>
+                <button class="btn-submit" id="btn-submit-apply" onclick="submitApplication()">📤 Submit Application</button>
+            </div>
+        </div>
+    </div>
+    <!-- ═══ END APPLY MODAL ═══ -->
 
     <!-- Bottom Footer Layout -->
     <footer>

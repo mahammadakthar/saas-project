@@ -758,8 +758,10 @@ if (!isset($_SESSION['email'])) {
                         echo "        <th style='font-size:11px;'>Name</th>";
                         echo "        <th style='font-size:11px;'>Job ID</th>";
                         echo "        <th style='font-size:11px;'>Match AI</th>";
+                        echo "        <th style='font-size:11px;'>Resume</th>";
                         echo "        <th style='font-size:11px; text-align:center;'>Status Action</th>";
                         echo "      </tr>";
+
                         echo "    </thead>";
                         echo "    <tbody>";
                         
@@ -786,6 +788,16 @@ if (!isset($_SESSION['email'])) {
                             echo "          <td style='font-weight:600; color:#0F172A; font-size:13px; padding:10px 8px !important;'>" . $row_stud['name'] . "</td>";
                             echo "          <td style='font-size:12px; font-weight:600; color:#475569; padding:10px 8px !important;'>Job #" . $row_app['job_id'] . "</td>";
                             echo "          <td style='padding:10px 8px !important;'><span class='badge' style='background-color:" . $badge_color . "; font-size:10px; font-weight:700; padding:3px 6px; border-radius:10px;'>" . $match_score . "% Match</span></td>";
+                            echo "          <td style='padding:10px 8px !important;'>";
+                            $rpath = $row_app['resume_path'] ?? null;
+                            if ($rpath && file_exists(__DIR__ . '/' . $rpath)) {
+                                echo "<a href='" . htmlspecialchars($rpath) . "' target='_blank' style='font-size:11px; background:#EEF2FF; color:#4F46E5; padding:3px 8px; border-radius:20px; font-weight:600; text-decoration:none; white-space:nowrap;'>📄 View CV</a>";
+                            } else if ($rpath) {
+                                echo "<a href='" . htmlspecialchars($rpath) . "' target='_blank' style='font-size:11px; background:#EEF2FF; color:#4F46E5; padding:3px 8px; border-radius:20px; font-weight:600; text-decoration:none; white-space:nowrap;'>📄 View CV</a>";
+                            } else {
+                                echo "<span style='font-size:10px; color:#94A3B8;'>Not uploaded</span>";
+                            }
+                            echo "          </td>";
                             echo "          <td style='text-align:center; vertical-align:middle; padding:10px 8px !important;'>";
                             echo "            <input type='hidden' name='app_id' value='" . $row_app['app_id'] . "'>";
                             echo "            <select name='status' class='status-select' style='font-size:11px; padding:2px; border-radius:4px;'>";
